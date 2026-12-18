@@ -226,7 +226,7 @@ const imgSrc=path=>CLOUD?`data-img="${esc(path)}"`:`src="${fileUrl(path)}"`;
 function hydrateImgs(root){if(!CLOUD)return;root.querySelectorAll('img[data-img]').forEach(im=>{const p=im.dataset.img;im.removeAttribute('data-img');
  signed(p).then(u=>{im.src=u}).catch(()=>{im.alt='캡처가 클라우드에 없음'})})}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-file]');if(!a)return;e.preventDefault();openFile(a.dataset.file)});
-async function cloudInit(){const cfg=await getJSON('config.json');const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2');
+async function cloudInit(){const cfg=await getJSON('config.json');const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2.120.1');
  SB=createClient(cfg.url,cfg.key);const {data}=await SB.auth.getSession();
  $('foot').textContent='읽기 전용 · 클라우드(로그인한 관리자만) · PC 업로더가 올린 기록 · AI 호출 없음(토큰 0)';
  if(!data.session){$('login').hidden=false;return false}$('logout').hidden=false;return true}

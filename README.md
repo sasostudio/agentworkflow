@@ -185,7 +185,7 @@ The evaluator writes the scenarios; the engine only checks syntax, wait totals a
 
 `python -m agentworkflow dashboard` → `http://127.0.0.1:8799` (this PC only, read-only, no AI calls). Shows status, progress, the current call, a flow graph, the call timeline (click = raw output), verdicts and scenario captures.
 
-Optional cloud copy (Supabase + Vercel): `supabase/dashboard_schema.sql` (**edit the admin email first**) + `.env.dashboard` (git-ignored) + `python -m agentworkflow dashboard-deploy`. Without `.env.dashboard` the uploader stays off.
+Optional cloud copy (Supabase + Vercel): `supabase/dashboard_schema.sql` + `.env.dashboard` (git-ignored) + `python -m agentworkflow dashboard-deploy`. Without `.env.dashboard` the uploader stays off. Before running the SQL: create your own user (Authentication → Users → Add user), put its **User UID** into `aw_is_admin()`, then turn off **Authentication → Sign In / Providers → Allow new users to sign up** — the dashboard only signs in, it never signs up.
 
 ## Usage limits & terms
 

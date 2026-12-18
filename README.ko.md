@@ -174,7 +174,7 @@ python -m agentworkflow campaign …                            # 연속 모드(
 
 `python -m agentworkflow dashboard` → `http://127.0.0.1:8799`(이 PC에서만 · 읽기 전용 · AI 호출 없음). 상태 · 진행 · 지금 호출 · 흐름 그래프 · 호출 타임라인(클릭 = 원문) · 판정·시나리오 캡처.
 
-선택: 클라우드 사본(Supabase + Vercel) — `supabase/dashboard_schema.sql`(**먼저 관리자 이메일을 내 것으로 바꾼다**) + `.env.dashboard`(git 제외) + `python -m agentworkflow dashboard-deploy`. `.env.dashboard`가 없으면 업로더는 꺼져 있다.
+선택: 클라우드 사본(Supabase + Vercel) — `supabase/dashboard_schema.sql` + `.env.dashboard`(git 제외) + `python -m agentworkflow dashboard-deploy`. `.env.dashboard`가 없으면 업로더는 꺼져 있다. SQL 실행 전에: 내 계정을 먼저 만들고(Authentication → Users → Add user) 그 **User UID**를 `aw_is_admin()`에 넣은 뒤, **Authentication → Sign In / Providers → Allow new users to sign up**을 끈다 — 대시보드는 로그인만 하고 가입은 하지 않는다.
 
 ## 사용량 · 약관
 

@@ -2,10 +2,12 @@
 -- 읽기 = 로그인한 관리자만 · 쓰기 = PC 업로더(secret key — RLS를 거치지 않음)만
 -- 다시 실행해도 안전하다(있으면 건너뛰거나 같은 내용으로 덮어씀)
 
--- 1) 관리자 판정: 로그인 이메일이 이것일 때만 — ⚠️ 실행 전에 아래 이메일을 내 이메일로 바꾼다
+-- 1) 관리자 판정: 로그인한 사용자 UID가 이것일 때만 (이메일은 바뀔 수 있어 UID로 판정)
+--    ⚠️ 실행 전에: Authentication → Users → Add user 로 내 계정을 만들고, 그 User UID 를 아래 자리에 넣는다
+--    그대로 실행하면 아무도 관리자가 아니다(안전한 실패)
 create or replace function public.aw_is_admin() returns boolean
 language sql stable security invoker set search_path = ''
-as $$ select coalesce((auth.jwt() ->> 'email') = 'you@example.com', false) $$;
+as $$ select coalesce(auth.uid() = '00000000-0000-0000-0000-000000000000'::uuid, false) $$;
 revoke all on function public.aw_is_admin() from public, anon;
 grant execute on function public.aw_is_admin() to authenticated;
 
